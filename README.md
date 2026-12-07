@@ -133,10 +133,10 @@ Oyun GitHub Pages'te çalışır; sınıf verisi Firebase'in ücretsiz Spark pla
 | 21 | Bloklar | Döngülü blok | 8×6 | 8 |
 | 22 | Bloklar | Tırmanış | 8×6 | 10 |
 | 23 | Bloklar | Akıllı blok | 8×6 | 6 |
-| 24 | Özyineleme | Git ve dön | 8×6 | 6 |
+| 24 | Özyineleme | Yeşile kadar | 8×6 | 5 |
 | 25 | Özyineleme | Koyu yol | 9×5 | 12 |
-| 26 | Özyineleme | Tırman ve dön | 8×6 | 8 |
-| 27 | Özyineleme | Ayna | 8×6 | 7 |
+| 26 | Özyineleme | Tırman | 8×6 | 6 |
+| 27 | Özyineleme | Yeşilde dur | 8×6 | 7 |
 | 28 | Özyineleme | Kat kat | 8×6 | 8 |
 | 29 | Usta | Son görev | 8×6 | 11 |
 | 30 | Usta | Final | 10×6 | 13 |
@@ -162,7 +162,7 @@ Oyun GitHub Pages'te çalışır; sınıf verisi Firebase'in ücretsiz Spark pla
 | 15 | Değişkenler | Git gel | 8×6 | 15 |
 | 16 | Usta | Sayan robot | 8×6 | 8 |
 | 17 | Usta | Sarı hızlandırır | 8×6 | 13 |
-| 18 | Usta | Merdiven ve dönüş | 8×6 | 9 |
+| 18 | Usta | Merdiven ve iniş | 8×6 | 9 |
 | 19 | Usta | Topla ve dön | 8×6 | 9 |
 | 20 | Usta | Ya da | 8×6 | 7 |
 | 21 | Usta | Fibonacci merdiveni | 8×6 | 11 |
@@ -213,16 +213,16 @@ Oyun GitHub Pages'te çalışır; sınıf verisi Firebase'in ücretsiz Spark pla
 
 | # | Konu | Seviye | Tahta | Adım |
 |---|---|---|---|---|
-| 1 | Dallanan | Tek ve çift | 10×6 | 9 |
-| 2 | Dallanan | Ping pong | 8×6 | 12 |
-| 3 | Dallanan | Kat sayısı | 12×6 | 18 |
-| 4 | Dallanan | Merdiven (n) | 8×6 | 18 |
+| 1 | Dallanan | Tek ve çift | 10×6 | 8 |
+| 2 | Dallanan | Ping pong | 8×6 | 9 |
+| 3 | Dallanan | Kat sayısı | 12×6 | 14 |
+| 4 | Dallanan | Merdiven (n) | 8×6 | 11 |
 | 5 | Dallanan | Basamak toplamı | 12×6 | 18 |
-| 6 | Dallanan | Ağaç ve renk | 8×8 | 18 |
-| 7 | Dallanan | Hanoi'nin izi | 10×6 | 21 |
-| 8 | Dallanan | Fibonacci ağacı | 10×6 | 22 |
-| 9 | Dallanan | Ağaç | 6×6 | 28 |
-| 10 | Dallanan | Üçlü dallanma | 6×6 | 52 |
+| 6 | Dallanan | Ağaç ve renk | 8×8 | 9 |
+| 7 | Dallanan | Hanoi'nin izi | 10×6 | 18 |
+| 8 | Dallanan | Fibonacci ağacı | 10×6 | 9 |
+| 9 | Dallanan | Ağaç | 6×6 | 15 |
+| 10 | Dallanan | Üçlü dallanma | 6×6 | 13 |
 
 ### Yeni bölüm: Robot Labirenti (25 seviye)
 
