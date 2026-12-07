@@ -2,7 +2,7 @@
 
 Kod İzleyen'in sınıf sürümü: [Compute It](https://compute-it.toxicode.fr/) tarzında, mBlock/Scratch bloklarıyla bir **kod okuma** oyunu. Eğitmen bir sınıf kodu oluşturur; öğrenciler kodu ve adlarını yazarak katılır, eğitmen herkesin ilerlemesini canlı izler.
 
-**Oyna:** https://mehmetdoqan.github.io/Kod_izleyen_Classroom/
+**Oyna:** https://mehmetdoqan.github.io/kod_izleyen_classroom/
 
 ![Kod İzleyen Classroom ana menüsü: sınıfa katılma kutusu ve bölüm kartları](ekran-goruntusu.png)
 
