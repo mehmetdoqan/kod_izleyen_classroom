@@ -223,6 +223,16 @@ Oyun GitHub Pages'te çalışır; sınıf verisi Firebase'in ücretsiz Spark pla
 
 Çırak'taki "Turuncu çeker" ve "Gel git", Kaşif'teki "Mora ulaş" ve "Koyu yol" orijinal Compute It oyunundaki bölümlerin uyarlamasıdır.
 
+### Yeni bölüm: Robot Labirenti (22 seviye)
+
+Efsane finalini bitirince açılır. mBlock'taki gerçek bloklar:
+
+- **Yön ve adım:** "90 yönüne dön", "sağa / sola 90 derece dön", "1 adım git". Robot bir yöne bakar (90 sağ, 180 aşağı, -90 sol, 0 yukarı); öğrenci yönü kafasında takip eder, ekranda "yön" kutucuğu da gösterilir.
+- **Döngüler:** "sürekli tekrarla" + "tümünü durdur", "… olduğu sürece tekrarla".
+- **Konum:** "x konumu", "y konumu". Sol alt kare (1, 1); tahtanın kenarında koordinat sayıları görünür.
+- **Can:** böceğe dokununca can azalır, yıldız puan verir, can bitince program durur.
+- **Labirent:** koyu kareler duvar. "önüm duvar mı?" koşuluyla "önce maviye, sonra kırmızıya" gibi labirent görevleri.
+
 ## Dosyalar
 - `index.html`: oyunun tamamı (HTML, CSS ve JavaScript tek dosyada)
 - `firestore.rules`: Firestore güvenlik kuralları
