@@ -256,6 +256,7 @@ body:not(.inmenu) #menu{display:none}
 .mon b{background:#ff8c1a;color:#fff;border-radius:99px;padding:0 12px;min-width:36px;text-align:center;font-variant-numeric:tabular-nums}
 .op{background:#59c059}
 .sw{display:inline-block;width:18px;height:18px;border-radius:4px;background:var(--c);border:2px solid #fff}
+.sw[style*="--dk"]{background:repeating-linear-gradient(45deg,#ffffff2e 0 3px,#0000 3px 8px),var(--dk)}
 .legend{margin-top:22px;font-size:13px;color:var(--soft)}
 </style>
 <main class="main" id="app">
@@ -279,7 +280,7 @@ body:not(.inmenu) #menu{display:none}
 .matw{position:relative;width:min(100%,calc(58vh * var(--ar,1.33)));max-width:600px}
 .mat{--cols:8;--rows:6;position:relative;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));aspect-ratio:var(--cols)/var(--rows);background:var(--cell);gap:3px;padding:2px;border-radius:10px;box-shadow:0 2px 0 var(--grid)}
 .cell{background:var(--empty);border-radius:3px;position:relative}
-.cell.o{background:var(--o)}.cell.p{background:var(--p)}.cell.g{background:var(--g)}.cell.b{background:var(--b)}.cell.y{background:var(--y)}.cell.v{background:var(--v)}.cell.d{background:var(--dk)}
+.cell.o{background:var(--o)}.cell.p{background:var(--p)}.cell.g{background:var(--g)}.cell.b{background:var(--b)}.cell.y{background:var(--y)}.cell.v{background:var(--v)}.cell.d{background:repeating-linear-gradient(45deg,#ffffff2e 0 3px,#0000 3px 8px),var(--dk)}
 .cell.r{background:var(--r)}
 .cell.w{background:#3b4052 repeating-linear-gradient(0deg,#0000 0 46%,#2b2f3d 46% 54%,#0000 54% 100%)}
 .cell.z{background:#f3e4e1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='14' rx='6' ry='7' fill='%23d62d20' stroke='%231d2333' stroke-width='1.5'/%3E%3Cpath d='M12 7v14M6 11l-3-2M6 15H3M6 19l-3 2M18 11l3-2M18 15h3M18 19l3 2' stroke='%231d2333' stroke-width='1.5'/%3E%3Ccircle cx='9' cy='12' r='1.4' fill='%231d2333'/%3E%3Ccircle cx='15' cy='16' r='1.4' fill='%231d2333'/%3E%3Ccircle cx='12' cy='6' r='2.6' fill='%231d2333'/%3E%3C/svg%3E") center/62% no-repeat}
@@ -289,7 +290,7 @@ body:not(.inmenu) #menu{display:none}
 .rp.mtn{background:#4c97ff;color:#fff}
 .rnv{display:inline-block;margin-left:8px;background:#fff;color:#1d2333;border-radius:999px;padding:1px 9px;font-weight:900;box-shadow:0 0 0 2px #ffd500}
 .blk.cap{border-radius:6px 6px 10px 10px}
-.cell.s{box-shadow:inset 0 0 0 3px #4c97ff}
+.cell.s{outline:3px dashed #8a90a0;outline-offset:-6px}
 .cell.t::after{content:"";position:absolute;inset:38%;border-radius:50%;background:#4c97ff;opacity:.55}
 .cell.x{animation:flash .5s}
 @keyframes flash{0%,60%{background:var(--bad)}}
@@ -626,9 +627,9 @@ function blk(n){
  if(n.t==='if'&&n.e)s+=`<div class="mid">değilse</div>${arm(n.e)}`;
  return s+'<div class="ft"></div></div>';
 }
-const BOT='<svg viewBox="0 0 40 40"><rect x="5" y="34" width="30" height="3" rx="1.5" fill="#0003"/><rect x="5" y="4" width="30" height="30" rx="5" fill="#fff" stroke="#2a2d3a" stroke-width="2.5"/><rect x="9" y="23" width="4" height="3" rx="1.5" fill="#ff8fab"/><rect x="27" y="23" width="4" height="3" rx="1.5" fill="#ff8fab"/><rect x="11" y="12" width="7" height="8" rx="1.5" fill="#2a2d3a"/><rect x="22" y="12" width="7" height="8" rx="1.5" fill="#2a2d3a"/><g class="pp"><rect x="13" y="14.5" width="3" height="3" fill="#fff"/><rect x="24" y="14.5" width="3" height="3" fill="#fff"/></g><rect x="16" y="25" width="8" height="2.5" rx="1.2" fill="#2a2d3a"/></svg>';
+const BOT='<svg viewBox="-6 -6 52 52"><rect x="5" y="34" width="30" height="3" rx="1.5" fill="#0003"/><rect x="5" y="4" width="30" height="30" rx="5" fill="#fff" stroke="#2a2d3a" stroke-width="2.5"/><rect x="9" y="23" width="4" height="3" rx="1.5" fill="#ff8fab"/><rect x="27" y="23" width="4" height="3" rx="1.5" fill="#ff8fab"/><rect x="11" y="12" width="7" height="8" rx="1.5" fill="#2a2d3a"/><rect x="22" y="12" width="7" height="8" rx="1.5" fill="#2a2d3a"/><g class="pp"><rect x="13" y="14.5" width="3" height="3" fill="#fff"/><rect x="24" y="14.5" width="3" height="3" fill="#fff"/></g><rect x="16" y="25" width="8" height="2.5" rx="1.2" fill="#2a2d3a"/></svg>';
 
-const BOTA='<svg viewBox="0 0 40 40"><rect x="5" y="34" width="30" height="3" rx="1.5" fill="#0003"/><rect x="5" y="4" width="30" height="30" rx="5" fill="#fff" stroke="#2a2d3a" stroke-width="2.5"/><g class="ha"><path d="M20 8.5 29.5 19H24v9h-8v-9h-5.5z" fill="#2f6fde" stroke="#1d2333" stroke-width="1.6" stroke-linejoin="round"/></g></svg>';
+const BOTA='<svg viewBox="-6 -6 52 52"><rect x="5" y="34" width="30" height="3" rx="1.5" fill="#0003"/><rect x="5" y="4" width="30" height="30" rx="5" fill="#fff" stroke="#2a2d3a" stroke-width="2.5"/><g class="ha"><path d="M20 8.5 29.5 19H24v9h-8v-9h-5.5z" fill="#2f6fde" stroke="#1d2333" stroke-width="1.6" stroke-linejoin="round"/></g></svg>';
 const CMP=h=>{const a=[[0,'0',20,7],[90,'90',33,21],[180,'180',20,36],[270,'-90',6,21]];return `<span class="cmp" title="Yönler: 0 yukarı, 90 sağ, 180 aşağı, -90 sol"><svg width="92" height="88" viewBox="-15 -12 70 67" aria-label="Yön pusulası">${a.map(([d,t,x,y])=>`<g transform="rotate(${d} 20 21)"><path d="M20 19.5 20 10" stroke="${((h%360)+360)%360===d?'#2f6fde':'#b9bfcc'}" stroke-width="3" stroke-linecap="round"/><path d="M16.5 11.5 20 7 23.5 11.5z" fill="${((h%360)+360)%360===d?'#2f6fde':'#b9bfcc'}"/></g>`).join('')}<circle cx="20" cy="21" r="2.6" fill="#1d2333"/>${a.map(([d,t])=>{const p={0:[20,0],90:[44,24.5],180:[20,47],270:[-5,24.5]}[d];return `<text x="${p[0]}" y="${p[1]}" text-anchor="middle" font-size="10" font-weight="900" fill="${((h%360)+360)%360===d?'#2f6fde':'#5b6170'}">${t}</text>`}).join('')}</svg></span>`};
 const {R,L,U,D,rep,until,iff,call,col,not,set,chg,vr,gt,eq,mod,arg,sub,fn,whl,fe,stop,dir:dirB,trn,fwd,wall}=KI.dsl;
 const CH=[
