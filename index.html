@@ -152,6 +152,9 @@ body:not(.inteach) #teach{display:none}
 .mcard .tt{font-size:14px;width:100%}
 .mcard .tt th,.mcard .tt td{padding:7px 6px}
 .mcard .mh span{display:block}
+.ws.nc{animation:nc 1.4s ease-out}
+@keyframes nc{0%,30%{box-shadow:inset 0 0 0 5px #ffd500}}
+#ttl.vk::after{content:"yeni";margin-left:10px;font-size:14px;vertical-align:middle;background:#ffd500;color:#2b1a00;border-radius:99px;padding:2px 10px;letter-spacing:0}
 .lnk{background:none;border:0;padding:4px 0;font:inherit;font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer;min-height:32px}
 .lnk:hover{text-decoration-color:currentColor}
 .thard h3{margin:10px 0 6px;font-size:18px;font-weight:900}
@@ -490,7 +493,22 @@ function run(lv){let x=lv.start.x,y=lv.start.y,steps=0;const out=[];const defs=l
   else if(n.t==='call'){const d=defs[n.f],fr={};d.p.forEach((p,i)=>fr[p]=val(n.a[i]));F.push(fr);ex(d.b,dp+1);F.pop()}}};
  ex(lv.p,0);return out}
 LEVELS.forEach(prep);
-globalThis.KI={LEVELS,G,run,dsl:{R,L,U,D,rep,until,iff,call,col,not,set,chg,vr,gt,lt,eq,and,or,add,sub,mul,dvd,mod,arg,fn}};
+const SYM=[[1,0,0,1],[-1,0,0,1],[1,0,0,-1],[-1,0,0,-1],[0,1,1,0],[0,-1,-1,0],[0,-1,1,0],[0,1,-1,0]];
+const PAL=['o','p','g','b','y','v','d'];
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function variant(lv,seed,avoid){const base=run(lv).map(e=>e.d).join('');
+ for(let k=0;k<40;k++){const r=rng(seed*31+k*7919+1);const [a,b,c,d]=SYM[1+Math.floor(r()*7)];
+  const pal=[...PAL].sort(()=>r()-.5),CM={};PAL.forEach((p,i)=>CM[p]=pal[i]);
+  const vec={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]},DM={};for(const q in vec){const [x,y]=vec[q],nx=a*x+b*y,ny=c*x+d*y;DM[q]=nx===1?'R':nx===-1?'L':ny===-1?'U':'D'}
+  const W=lv.cols,H=lv.rows,tw=b?H:W,th=b?W:H;
+  const P=(x,y)=>{let nx=a*x+b*y+(a<0?W-1:0)+(b<0?H-1:0),ny=c*x+d*y+(c<0?W-1:0)+(d<0?H-1:0);return [((nx%tw)+tw)%tw,((ny%th)+th)%th]};
+  const g=[...Array(th)].map(()=>Array(tw).fill('.'));for(const key in lv.cells){const [x,y]=key.split(',').map(Number),[nx,ny]=P(x,y);g[ny][nx]=CM[lv.cells[key]]}
+  const cl=n=>Array.isArray(n)?n.map(cl):n&&typeof n==='object'?Object.fromEntries(Object.entries(n).filter(([k])=>k!=='id').map(([k,v])=>[k,k==='d'&&n.t==='m'?DM[v]:k==='v'&&n.t==='col'?CM[v]:cl(v)])):n;
+  const s=P(lv.start.x,lv.start.y);
+  const nv={c:lv.c,g:lv.g,n:lv.n,note:lv.note,m:g.map(r=>r.join('')),s,p:cl(lv.p),defs:cl(lv.defs),wrap:lv.wrap,variant:1};
+  try{prep(nv);const mv=run(nv).map(e=>e.d).join('');if(mv!==base&&mv!==avoid&&mv.length===base.length)return nv}catch(e){}}
+ return null}
+globalThis.KI={LEVELS,G,run,variant,dsl:{R,L,U,D,rep,until,iff,call,col,not,set,chg,vr,gt,lt,eq,and,or,add,sub,mul,dvd,mod,arg,fn}};
 }
 </script>
 
@@ -613,9 +631,9 @@ function nav(){const ids=CL[S.ch];let h='',g=-1;ids.forEach((i,k)=>{const l=LEVE
  h+=`<button data-k="${k}" class="${k===li?'cur':''} ${d?'ok':''}" data-s="${d?'★'.repeat(d):''}" aria-label="${CH[S.ch].n} ${k+1}${d?', tamamlandı':''}">${k+1}</button>`});
  $('lv').innerHTML=h;$('lv').querySelector('.cur')?.scrollIntoView({block:'nearest',inline:'center'})}
 
-function load(k){li=k;S.pos[S.ch]=k;lv=LEVELS[CL[S.ch][k]];exp=run(lv);miss=0;watched=false;clearTimeout(timer);watching=false;
+function load(k){li=k;S.pos[S.ch]=k;const base=LEVELS[CL[S.ch][k]],vs=S.vr&&S.vr[base.n];lv=(vs&&KI.variant(base,vs))||base;exp=run(lv);miss=0;watched=false;clearTimeout(timer);watching=false;
  $('tag').textContent=`${CH[S.ch].n} ${k+1} · ${G[lv.g]}`;$('tag').style.setProperty('--k',GC[lv.g]);
- $('ttl').textContent=lv.n;$('note').textContent=lv.note;
+ $('ttl').textContent=lv.variant?'Yeni kod':lv.n;$('note').textContent=lv.variant?`“${lv.n}” seviyesiyle aynı zorlukta yeni bir kod. Bu sefer acele etme, blokları adım adım oku.`:lv.note;$('ttl').classList.toggle('vk',!!lv.variant);
  $('code').innerHTML=scriptHTML(lv.p,lv.defs).replace(/^<div class="scripts">|<\/div>$/g,'');
  const mt=$('mat');mt.style.setProperty('--cols',lv.cols);mt.style.setProperty('--rows',lv.rows);
  let h='';for(let y=0;y<lv.rows;y++)for(let x=0;x<lv.cols;x++){const q=lv.cells[x+','+y];h+=`<div class="cell ${q||''} ${lv.start.x===x&&lv.start.y===y?'s':''}" data-c="${x},${y}"></div>`}
@@ -636,10 +654,15 @@ function press(d){if(view!=='game'||!$('modal').hidden||watching||busy||!lv)retu
  const [dx,dy]={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]}[d];const c=document.querySelector(`[data-c="${(pos.x+dx+lv.cols)%lv.cols},${(pos.y+dy+lv.rows)%lv.rows}"]`);
  if(c){c.classList.remove('x');void c.offsetWidth;c.classList.add('x')}
  const b=$('bot');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
- $('msg').textContent=`Bu adımda “${MV[e.d]}” olmalıydı. Karakter başa dönüyor.`;
- timer=setTimeout(()=>{b.classList.remove('no');reset()},900)}
+ const nv=miss%3===0;
+ $('msg').textContent=nv?'3 hata yaptın. Rastgele denemek yerine kodu okumalısın: aynı zorlukta yeni bir kod geliyor…':`Bu adımda “${MV[e.d]}” olmalıydı. Karakter başa dönüyor.`;
+ timer=setTimeout(()=>{b.classList.remove('no');if(nv)newVariant();else reset()},nv?1600:900)}
+function newVariant(){const base=LEVELS.find(l=>l.n===lv.n),cur=exp.map(e=>e.d).join('');let sd=0;
+ for(let t=0;t<30;t++){const c=1+Math.floor(Math.random()*999999),v=KI.variant(base,c);if(v&&run(v).map(e=>e.d).join('')!==cur){sd=c;break}}
+ if(!sd){reset();return}S.vr=S.vr||{};S.vr[lv.n]=sd;save();const m=miss;load(li);miss=m;$('err').textContent=`Hata: ${miss}`;
+ $('msg').textContent='Yeni kod geldi! Blokları yukarıdan aşağıya, tek tek oku.';const w=document.querySelector('.ws');w.classList.remove('nc');void w.offsetWidth;w.classList.add('nc')}
 
-function win(){mark();const st=watched?1:miss===0?3:miss<=2?2:1;S.done[lv.n]=Math.max(S.done[lv.n]||0,st);save();nav();
+function win(){mark();const st=watched||lv.variant?1:miss===0?3:miss<=2?2:1;S.done[lv.n]=Math.max(S.done[lv.n]||0,st);if(S.vr)delete S.vr[lv.n];save();nav();
  const c=S.ch,last=li>=CL[c].length-1;
  $('stars').innerHTML=[0,1,2].map(k=>`<span>${k<st?'★':'☆'}</span>`).join('');$('next').hidden=last;
  const cd=$('cd');cd.classList.remove('go');cd.hidden=last;$('cdt').textContent=last?'Bölüm finali tamamlandı!':'Sonraki seviye 2 saniye içinde başlıyor';
