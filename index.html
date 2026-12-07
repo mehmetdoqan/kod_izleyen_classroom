@@ -794,7 +794,7 @@ function drawCert(cv,c,name){const k=CH[c],x=cv.getContext('2d'),W=cv.width,H=cv
  x.fillStyle='#fffdf7';x.fillRect(0,0,W,H);x.fillStyle=k.band;x.fillRect(0,0,W,150);x.fillRect(0,H-40,W,40);
  x.strokeStyle=k.band;x.lineWidth=6;x.strokeRect(50,190,W-100,H-290);x.lineWidth=2;x.strokeRect(66,206,W-132,H-322);
  x.fillStyle=k.ink;x.font='900 64px Nunito, sans-serif';x.textAlign='left';x.fillText('Kod İzleyen',70,98);
- x.textAlign='right';x.font='800 40px Nunito, sans-serif';x.fillText(k.bonus?'Bonus bölüm':`${c+1}. bölüm`,W-70,96);
+ x.textAlign='right';x.font='800 40px Nunito, sans-serif';x.fillText(k.bonus===2?'Yeni bölüm':k.bonus?'Bonus bölüm':`${c+1}. bölüm`,W-70,96);
  x.textAlign='center';x.fillStyle='#2a2d3a';x.font='900 92px Nunito, sans-serif';x.fillText('Başarı Belgesi',W/2,340);
  x.font='700 38px Nunito, sans-serif';x.fillStyle='#6b7080';x.fillText('Bu belge',W/2,430);
  let fs=110;x.font=`900 ${fs}px Nunito, sans-serif`;const nm=name||'Adını yaz';while(x.measureText(nm).width>W-300&&fs>50){fs-=6;x.font=`900 ${fs}px Nunito, sans-serif`}
