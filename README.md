@@ -13,6 +13,7 @@ Sınıfsız tek kişilik sürüm: https://github.com/mehmetdoqan/computeit_scrat
 2. **Öğrenci** menüdeki "Sınıfa katıl" kutusuna sınıf kodunu, adını ve **soyadının yalnızca baş harfini** yazar (ör. "Ayşe Y.").
 3. Öğrencinin her seviyesi, yıldızları ve hataları sınıfa kaydedilir. Aynı kod ve adla başka bir cihazdan devam edebilir.
 4. Eğitmen panelinde canlı bir tablo vardır: kimin hangi seviyede olduğu, biten seviyeler, yıldız, hata sayısı, son etkinlik ve şu an aktif olanlar.
+5. **3 hatada yeni kod:** öğrenci bir seviyede 3 hata yapınca aynı seviyede kalır ama aynı zorlukta yeni bir kod gelir. Tahta aynalanır ya da döndürülür, yönler ve renkler değişir; blok yapısı, adım sayısı ve kenar geçişleri aynı kalır. Böylece rastgele deneyerek ezberlemek işe yaramaz. Sayfa yenilense de aynı yeni kod kalır ve seviye 1 yıldızla tamamlanır.
 
 ## Eğitmen paneli
 - **Sınıf oluştur / sil**, sınıfı **katılıma aç / kapat**
