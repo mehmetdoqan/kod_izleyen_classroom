@@ -141,7 +141,7 @@ Oyun GitHub Pages'te çalışır; sınıf verisi Firebase'in ücretsiz Spark pla
 | 29 | Usta | Son görev | 8×6 | 11 |
 | 30 | Usta | Final | 10×6 | 13 |
 
-### Usta (30 seviye)
+### Usta (33 seviye)
 
 | # | Konu | Seviye | Tahta | Adım |
 |---|---|---|---|---|
@@ -173,16 +173,19 @@ Oyun GitHub Pages'te çalışır; sınıf verisi Firebase'in ücretsiz Spark pla
 | 26 | Efsane | Üçte bir | 8×6 | 10 |
 | 27 | Efsane | Çarpım merdiveni | 8×6 | 10 |
 | 28 | Efsane | Rakam yürüyüşü | 10×6 | 9 |
-| 29 | Efsane | Asal adımlar | 8×6 | 8 |
-| 30 | Efsane | EBOB | 8×6 | 7 |
+| 29 | Değişkenler | Zar at | 8×4 | değişir |
+| 30 | Değişkenler | Büyük mü küçük mü | 8×7 | değişir |
+| 31 | Değişkenler | İki zar | 8×6 | değişir |
+| 32 | Değişkenler | Rastgele merdiven | 8×6 | değişir |
+| 33 | Efsane | EBOB | 8×6 | 7 |
 
 ### Efsane (25 seviye)
 
 | # | Konu | Seviye | Tahta | Adım |
 |---|---|---|---|---|
-| 1 | Efsane | Sıfıra dikkat | 10×8 | 10 |
+| 1 | Efsane | Fibonacci | 10×8 | 26 |
 | 2 | Efsane | Kare sayılar | 10×6 | 10 |
-| 3 | Efsane | Bölünebilme | 8×6 | 8 |
+| 3 | Efsane | İki sayaç | 8×6 | 8 |
 | 4 | Efsane | Collatz | 12×8 | 16 |
 | 5 | Efsane | İkili sayı | 10×8 | 20 |
 | 6 | Efsane | Kesirli dönüş | 12×6 | 19 |
@@ -199,10 +202,10 @@ Oyun GitHub Pages'te çalışır; sınıf verisi Firebase'in ücretsiz Spark pla
 | 17 | Efsane | Renkli labirent | 10×8 | 28 |
 | 18 | Efsane | Sayan labirent | 12×8 | 28 |
 | 19 | Efsane | Dört renk labirenti | 12×10 | 33 |
-| 20 | Efsane | Tek çift merdiven | 10×8 | 10 |
+| 20 | Efsane | Açık kapalı merdiven | 10×8 | 10 |
 | 21 | Efsane | Çarpım tablosu | 6×10 | 12 |
-| 22 | Efsane | Rakam tek çift | 10×8 | 7 |
-| 23 | Efsane | Kalanlı yürüyüş | 10×8 | 12 |
+| 22 | Efsane | Toplam büyüyor | 10×8 | 21 |
+| 23 | Efsane | Yaklaşan sayılar | 10×8 | 30 |
 | 24 | Efsane | Usta labirenti | 12×10 | 33 |
 | 25 | Efsane | Efsane final | 12×10 | 35 |
 
@@ -221,8 +224,6 @@ Oyun GitHub Pages'te çalışır; sınıf verisi Firebase'in ücretsiz Spark pla
 | 9 | Dallanan | Ağaç | 6×6 | 28 |
 | 10 | Dallanan | Üçlü dallanma | 6×6 | 52 |
 
-Çırak'taki "Turuncu çeker" ve "Gel git", Kaşif'teki "Mora ulaş" ve "Koyu yol" orijinal Compute It oyunundaki bölümlerin uyarlamasıdır.
-
 ### Yeni bölüm: Robot Labirenti (25 seviye)
 
 Efsane finalini bitirince açılır. mBlock'taki gerçek bloklar:
@@ -233,6 +234,34 @@ Efsane finalini bitirince açılır. mBlock'taki gerçek bloklar:
 - **Can:** böceğe dokununca can azalır, yıldız puan verir, can bitince program durur.
 - **ve / veya / değil:** "önüm duvar değil ve zemin kırmızı değil olduğu sürece" gibi birleşik koşullar.
 - **Labirent:** koyu kareler duvar. "önüm duvar mı?" koşuluyla "önce maviye, sonra kırmızıya" gibi labirent görevleri.
+
+| # | Konu | Seviye | Tahta | Adım |
+|---|---|---|---|---|
+| 1 | Yön | Pusula | 6×5 | 7 |
+| 2 | Yön | Sağa dön | 7×5 | 8 |
+| 3 | Yön | Kare | 6×6 | 14 |
+| 4 | Yön | Merdiven robotu | 6×6 | 8 |
+| 5 | Yön | Geri dön | 8×5 | 8 |
+| 6 | Yön | Büyüyen sarmal | 8×8 | 21 |
+| 7 | Döngüler | Kırmızıda dur | 8×5 | 5 |
+| 8 | Döngüler | Mavi olmadığı sürece | 8×6 | 9 |
+| 9 | Döngüler | Küçülen adımlar | 8×6 | 9 |
+| 10 | Döngüler | Tabelalar | 8×6 | 11 |
+| 11 | Döngüler | Sürekli sarmal | 8×8 | 15 |
+| 12 | Döngüler | Üç adımda dön | 6×6 | 10 |
+| 13 | Konum | Koordinat | 8×6 | 9 |
+| 14 | Konum | Koordinat avı | 8×6 | 13 |
+| 15 | Konum | Köşegen merdiven | 8×8 | 8 |
+| 16 | Can | Böcek tuzağı | 10×6 | 11 |
+| 17 | Can | Can bitince dur | 8×7 | 11 |
+| 18 | Can | Yıldız ve böcek | 9×7 | 13 |
+| 19 | Labirent | Duvara kadar | 8×6 | 10 |
+| 20 | Labirent | Önce mavi, sonra kırmızı | 8×7 | 16 |
+| 21 | Labirent | Koridor | 8×6 | 26 |
+| 22 | Labirent | Ne duvar ne kırmızı | 8×6 | 7 |
+| 23 | Labirent | Mavi veya böcek | 8×6 | 10 |
+| 24 | Labirent | Can mı kırmızı mı | 7×6 | 10 |
+| 25 | Labirent | Labirent finali | 9×7 | 17 |
 
 ### Rastgele sayı (Usta)
 
