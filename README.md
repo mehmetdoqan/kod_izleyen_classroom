@@ -218,11 +218,11 @@ Oyun GitHub Pages'te çalışır; sınıf verisi Firebase'in ücretsiz Spark pla
 | 3 | Dallanan | Kat sayısı | 12×6 | 14 |
 | 4 | Dallanan | Merdiven (n) | 8×6 | 11 |
 | 5 | Dallanan | Basamak toplamı | 12×6 | 18 |
-| 6 | Dallanan | Ağaç ve renk | 8×8 | 9 |
-| 7 | Dallanan | Hanoi'nin izi | 10×6 | 18 |
-| 8 | Dallanan | Fibonacci ağacı | 10×6 | 9 |
-| 9 | Dallanan | Ağaç | 6×6 | 15 |
-| 10 | Dallanan | Üçlü dallanma | 6×6 | 13 |
+| 6 | Dallanan | İki parametre | 10×6 | 10 |
+| 7 | Dallanan | Üç blok halkası | 8×6 | 10 |
+| 8 | Dallanan | Yarıya böl | 10×6 | 11 |
+| 9 | Dallanan | Biriktir | 10×8 | 9 |
+| 10 | Dallanan | Renkli zincir | 10×6 | 10 |
 
 ### Yeni bölüm: Robot Labirenti (25 seviye)
 
