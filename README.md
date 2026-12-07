@@ -24,6 +24,24 @@ Sınıfsız tek kişilik sürüm: https://github.com/mehmetdoqan/computeit_scrat
 - **Katılım bağlantısı:** `…/Kod_izleyen_Classroom/#sinif-KOD` biçiminde; açan öğrencinin kod alanı dolu gelir
 - Eğitmen girişindeyken bütün bölümler açıktır ve "Çözümü izle" görünür
 
+## Canlı sınıf yarışması
+
+Eğitmen, sınıf ekranındaki **Canlı yarışma** kutusundan bir seviye seçip **Yarışmayı başlat**'a basar. Sınıftaki her öğrencinin ekranında 3-2-1 geri sayımı başlar ve herkese aynı seviye açılır (kilitli bölümden olsa bile). Öğrenci bitirince süresi ve hata sayısı eğitmene gider.
+
+**Yarışma ekranı** akıllı tahta için tam ekran bir tablodur: büyük sayaç, bitiren sırası (ilk üç madalya renginde), süre ve hata. Yarışmada "yeni kod" gelmez; her hata süreyi uzatır. **Yarışmayı bitir** ile yarışma kapanır ve öğrenciler kaldıkları seviyeye döner.
+
+## Rozetler
+
+Öğrenciler oynadıkça 14 rozet kazanır: İlk adım, Hatasız 10, Hatasız 50, Seri (arka arkaya 5 hatasız seviye), Yıldız avcısı (100 yıldız), Pes etmeyen (yeni kod gelen seviyeyi bitirmek), Mükemmel bölüm, Yarışmacı, her bölüm finali için bir rozet ve İlk denemede Efsane (Efsane finalini hatasız bitirmek). Yeni rozet ekranda kısa bir bildirimle görünür; tüm rozetler menüdeki **Rozetlerim** bölümündedir. Eğitmen tablosunda her öğrencinin rozet sayısı, öğrenci ayrıntısında da kazandığı rozetler görünür.
+
+## Excel'e aktarma
+
+Sınıf ekranındaki **Excel'e aktar** düğmesi `KodIzleyen-<KOD>-<tarih>.xlsx` dosyasını indirir:
+
+- **Özet:** her öğrencinin şu anki yeri, biten seviye, yıldız, hata, rozet sayısı, son etkinlik ve bölüm bölüm biten/yıldız/hata
+- **Seviyeler:** öğrenci, bölüm, seviye, yıldız ve hata (oynanmış her seviye için bir satır)
+- **Yarışma:** son yarışmanın süreleri ve hataları
+
 ## Kişisel veri
 - Öğrenciden yalnızca **ad ve soyadın baş harfi** istenir; e-posta, hesap veya başka bilgi yoktur. Öğrenciler Firebase'e anonim olarak bağlanır.
 - Sınıf kaydında yalnızca ad, baş harf ve oyun ilerlemesi (seviye, yıldız, hata sayısı, son etkinlik zamanı) tutulur.

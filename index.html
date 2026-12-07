@@ -155,6 +155,38 @@ body:not(.inteach) #teach{display:none}
 .ws.nc{animation:nc 1.4s ease-out}
 @keyframes nc{0%,30%{box-shadow:inset 0 0 0 5px #ffd500}}
 #ttl.vk::after{content:"yeni";margin-left:10px;font-size:14px;vertical-align:middle;background:#ffd500;color:#2b1a00;border-radius:99px;padding:2px 10px;letter-spacing:0}
+.bdg{max-width:1240px;margin:24px 0 16px}.toast .tm3{display:block;padding:10px 18px}
+.bdg h3{margin:0 0 10px;font-size:20px;font-weight:900}.bdg h3 span{color:var(--soft);font-size:15px}
+.bl{display:flex;flex-wrap:wrap;gap:10px}
+.bi{width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12px;font-weight:800;color:var(--soft);line-height:1.2}
+.bi.on{color:var(--ink)}.bi:not(.on) svg{opacity:.55}
+.bl.sm .bi{width:72px;font-size:11px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast[hidden]{display:none}
+.toast .tb{display:flex;gap:12px;align-items:center;background:#1d2333;color:#fff;border-radius:16px;padding:12px 18px 12px 12px;box-shadow:0 12px 40px #0006;max-width:min(420px,calc(100vw - 32px))}
+.toast.in .tb{animation:tup .5s both}
+@keyframes tup{from{opacity:0;transform:translateY(20px)}}
+.toast small{display:block;color:#ffd500;font-weight:900}.toast b{display:block;font-size:18px}.toast span{display:block;font-size:13px;opacity:.85}
+.rtime{font-weight:900;font-size:20px;font-variant-numeric:tabular-nums;background:#1d2333;color:#ffd500;border-radius:10px;padding:2px 12px}
+.rtime[hidden]{display:none}
+body.inrace .lv{display:none}
+.trace .rc{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;border:2px dashed var(--line);border-radius:14px;padding:12px 14px}
+.trace .rc.on{border:2px solid #1fae6a;background:color-mix(in srgb,#1fae6a 8%,transparent)}
+.trace .rc>div{flex:1 1 260px;display:flex;flex-direction:column}.trace .rc span{color:var(--soft);font-size:14px}
+.trace select{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.raceb{position:fixed;inset:0;z-index:55;background:#1d2333;color:#fff;overflow:auto}
+.raceb[hidden]{display:none}
+.rbw{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px)}
+.rbx{position:fixed;top:16px;right:16px;background:#ffffff1a;color:#fff;border-color:#ffffff40}
+.rbh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.rbh small{color:#ffd500;font-weight:900;font-size:18px}.rbh h2{margin:4px 0 0;font-size:clamp(30px,5vw,56px);font-weight:900;line-height:1.05}
+.rbh b{font-size:clamp(44px,8vw,96px);font-weight:900;font-variant-numeric:tabular-nums;color:#ffd500;line-height:1}
+.rbl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rbl li{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;gap:16px;align-items:center;background:#ffffff12;border-radius:16px;padding:12px 18px;font-size:clamp(20px,3vw,32px);font-weight:900;animation:tup .5s both}
+.rbl .rk{font-size:1.2em;text-align:center}.rbl .tm2{font-variant-numeric:tabular-nums}.rbl .hm{font-size:.6em;opacity:.7;font-weight:800}
+.rbl li.m0{background:#e0a800;color:#2b1a00}.rbl li.m1{background:#c9ccd4;color:#1d2333}.rbl li.m2{background:#d08a4e;color:#2b1a00}
+.rbl li.wait{display:block;text-align:center;opacity:.7}
+.rbf{margin-top:18px;font-size:20px;font-weight:800;opacity:.8}
 .lnk{background:none;border:0;padding:4px 0;font:inherit;font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer;min-height:32px}
 .lnk:hover{text-decoration-color:currentColor}
 .thard h3{margin:10px 0 6px;font-size:18px;font-weight:900}
@@ -175,9 +207,12 @@ body:not(.inmenu) #menu{display:none}
   <p>Sınıfına katıl ya da sınıfsız oyna. Her bölüm bir öncekinin finali bitince açılır; bölüm sonunda adının yazılı olduğu bir başarı belgesi seni bekliyor.</p>
   <div id="clsbox" class="clsbox"></div>
   <div class="cards" id="cards"></div>
+  <div id="bdg" class="bdg"></div>
   <p class="mfoot">İlerlemen bu cihazda, bu tarayıcıda saklanır.</p>
 </section>
 <section class="teach" id="teach" aria-label="Eğitmen paneli"></section>
+<div class="raceb" id="raceb" hidden></div>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 <div class="modal" id="modal" hidden><div class="mcard" id="mcard" role="dialog" aria-modal="true"></div></div>
 <div class="trans" id="trans" hidden><div class="tc"><b id="ttext"></b><span id="tsub"></span></div></div>
 
@@ -302,6 +337,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
     <div class="bar">
       <div class="prog" aria-hidden="true"><i id="pg"></i></div>
       <span class="cnt" id="cnt">0 / 0 adım</span>
+      <span class="rtime" id="rtime" hidden>0:00.0</span>
       <span class="err" id="err"></span>
     </div>
     <div class="mon" id="mon" aria-live="polite"></div>
@@ -590,7 +626,7 @@ function theme(c){const r=document.documentElement.style;r.setProperty('--band',
 function badge(c,sz=54){const k=CH[c];return `<svg class="badge" width="${sz}" height="${sz}" viewBox="0 0 54 54" aria-hidden="true"><path d="M14 34 8 52l9-4 5 6 5-14zM40 34l6 18-9-4-5 6-5-14z" fill="${k.ink}" opacity=".55"/><circle cx="27" cy="23" r="20" fill="#fff" stroke="${k.ink}" stroke-width="3"/><circle cx="27" cy="23" r="14" fill="${k.band}"/><text x="27" y="29" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="${k.ink}">${c===4?'★':c+1}</text></svg>`}
 
 /* ---------- menu ---------- */
-function showMenu(prefill){clearTimeout(timer);watching=false;view='menu';document.body.classList.add('inmenu');document.body.classList.remove('inteach');renderCls(prefill);theme(Math.min(S.ch,4));
+function showMenu(prefill){clearTimeout(timer);watching=false;view='menu';document.body.classList.add('inmenu');document.body.classList.remove('inteach');renderCls(prefill);if(checkBadges(true))save();renderBadges();theme(Math.min(S.ch,4));
  $('hch').textContent='';$('menuBtn').hidden=true;$('hsub').hidden=false;
  $('cards').innerHTML=CH.map((k,c)=>{const open=isOpen(c),n=CL[c].length,d=chDone(c),st=chStars(c);
   const lockTxt=c===4?'Dört bölümü bitirince açılır':`${CH[c-1]?.n} finalini bitirince açılır`;
@@ -631,8 +667,9 @@ function nav(){const ids=CL[S.ch];let h='',g=-1;ids.forEach((i,k)=>{const l=LEVE
  h+=`<button data-k="${k}" class="${k===li?'cur':''} ${d?'ok':''}" data-s="${d?'★'.repeat(d):''}" aria-label="${CH[S.ch].n} ${k+1}${d?', tamamlandı':''}">${k+1}</button>`});
  $('lv').innerHTML=h;$('lv').querySelector('.cur')?.scrollIntoView({block:'nearest',inline:'center'})}
 
-function load(k){li=k;S.pos[S.ch]=k;const base=LEVELS[CL[S.ch][k]],vs=S.vr&&S.vr[base.n];lv=(vs&&KI.variant(base,vs))||base;exp=run(lv);miss=0;watched=false;clearTimeout(timer);watching=false;
- $('tag').textContent=`${CH[S.ch].n} ${k+1} · ${G[lv.g]}`;$('tag').style.setProperty('--k',GC[lv.g]);
+function load(k){if(RACE)raceExit();li=k;S.pos[S.ch]=k;const base=LEVELS[CL[S.ch][k]],vs=S.vr&&S.vr[base.n];lv=(vs&&KI.variant(base,vs))||base;paint(`${CH[S.ch].n} ${k+1} · ${G[lv.g]}`)}
+function paint(tagTxt){exp=run(lv);miss=0;watched=false;clearTimeout(timer);watching=false;
+ $('tag').textContent=tagTxt;$('tag').style.setProperty('--k',GC[lv.g]);
  $('ttl').textContent=lv.variant?'Yeni kod':lv.n;$('note').textContent=lv.variant?`“${lv.n}” seviyesiyle aynı zorlukta yeni bir kod. Bu sefer acele etme, blokları adım adım oku.`:lv.note;$('ttl').classList.toggle('vk',!!lv.variant);
  $('code').innerHTML=scriptHTML(lv.p,lv.defs).replace(/^<div class="scripts">|<\/div>$/g,'');
  const mt=$('mat');mt.style.setProperty('--cols',lv.cols);mt.style.setProperty('--rows',lv.rows);
@@ -654,7 +691,7 @@ function press(d){if(view!=='game'||!$('modal').hidden||watching||busy||!lv)retu
  const [dx,dy]={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]}[d];const c=document.querySelector(`[data-c="${(pos.x+dx+lv.cols)%lv.cols},${(pos.y+dy+lv.rows)%lv.rows}"]`);
  if(c){c.classList.remove('x');void c.offsetWidth;c.classList.add('x')}
  const b=$('bot');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
- const nv=miss%3===0;
+ const nv=miss%3===0&&!RACE;
  $('msg').textContent=nv?'3 hata yaptın. Rastgele denemek yerine kodu okumalısın: aynı zorlukta yeni bir kod geliyor…':`Bu adımda “${MV[e.d]}” olmalıydı. Karakter başa dönüyor.`;
  timer=setTimeout(()=>{b.classList.remove('no');if(nv)newVariant();else reset()},nv?1600:900)}
 function newVariant(){const base=LEVELS.find(l=>l.n===lv.n),cur=exp.map(e=>e.d).join('');let sd=0;
@@ -662,7 +699,9 @@ function newVariant(){const base=LEVELS.find(l=>l.n===lv.n),cur=exp.map(e=>e.d).
  if(!sd){reset();return}S.vr=S.vr||{};S.vr[lv.n]=sd;save();const m=miss;load(li);miss=m;$('err').textContent=`Hata: ${miss}`;
  $('msg').textContent='Yeni kod geldi! Blokları yukarıdan aşağıya, tek tek oku.';const w=document.querySelector('.ws');w.classList.remove('nc');void w.offsetWidth;w.classList.add('nc')}
 
-function win(){mark();const st=watched||lv.variant?1:miss===0?3:miss<=2?2:1;S.done[lv.n]=Math.max(S.done[lv.n]||0,st);if(S.vr)delete S.vr[lv.n];save();nav();
+function win(){mark();const st=watched||lv.variant?1:miss===0?3:miss<=2?2:1;S.done[lv.n]=Math.max(S.done[lv.n]||0,st);if(S.vr)delete S.vr[lv.n];
+ S.streak=miss===0&&!watched&&!lv.variant?(S.streak||0)+1:0;S.best=Math.max(S.best||0,S.streak);if(lv.variant){S.ev=S.ev||{};S.ev.pes=1}
+ if(RACE){raceWin();return}checkBadges();save();nav();
  const c=S.ch,last=li>=CL[c].length-1;
  $('stars').innerHTML=[0,1,2].map(k=>`<span>${k<st?'★':'☆'}</span>`).join('');$('next').hidden=last;
  const cd=$('cd');cd.classList.remove('go');cd.hidden=last;$('cdt').textContent=last?'Bölüm finali tamamlandı!':'Sonraki seviye 2 saniye içinde başlıyor';
@@ -738,7 +777,7 @@ function syncSoon(){clearTimeout(syncT);setNet('wait');syncT=setTimeout(syncNow,
 function syncNow(){clearTimeout(syncT);if(!CLS)return Promise.resolve();const C=CLS;
  return fb().then(({auth,db,ts})=>{const u=auth.currentUser;if(!u||u.uid===TUID)return;const l=LEVELS[CL[S.ch]?.[S.pos[S.ch]||0]];
   const ref=db.collection('classes').doc(C.code).collection('students').doc(C.key),base={uid:u.uid,name:C.name,ch:S.ch,li:S.pos[S.ch]||0,lvl:l?l.n:'',done:S.done,unl:S.unl,stars:Object.values(S.done).reduce((a,b)=>a+b,0),miss:S.miss||0,upd:ts()};
-  return ref.set({...base,mz:S.mz||{}},{merge:true}).catch(e=>{if(e?.code==='permission-denied')return ref.set(base,{merge:true});throw e})})
+  return ref.set({...base,mz:S.mz||{},bd:Object.keys(S.bd||{}),...(S.rc?{rc:S.rc}:{})},{merge:true}).catch(e=>{if(e?.code==='permission-denied')return ref.set({...base,mz:S.mz||{}},{merge:true}).catch(e2=>{if(e2?.code==='permission-denied')return ref.set(base,{merge:true});throw e2});throw e})})
   .then(()=>setNet('ok'),e=>{setNet('err',errTxt(e));throw e})}
 function setNet(s,t){const el=$('clsnet');if(!el)return;el.textContent=s==='ok'?'İlerlemen kaydedildi':s==='err'?'Kaydedilemedi: '+t:'Kaydediliyor…';el.dataset.s=s}
 async function joinClass(code,first,ini){const {auth,db}=await fb();
@@ -750,13 +789,13 @@ async function joinClass(code,first,ini){const {auth,db}=await fb();
  const key=nameKey(first,ini),name=fmtName(first,ini);let sd;
  try{sd=await cref.collection('students').doc(key).get()}catch(e){if(e.code==='permission-denied')throw `“${name}” adı bu sınıfta başka bir cihazda kullanılıyor. Sen isen eğitmeninden “cihaz değiştir” iznini iste; değilsen adının yanına ikinci bir harf ekle.`;throw errTxt(e)}
  CLS={code,key,name};ls.set('kodizleyen2-cls',CLS);SK=`kodizleyen2:${code}:${key}`;loadS();
- if(sd.exists){const d=sd.data();for(const k in d.done||{})S.done[k]=Math.max(S.done[k]||0,d.done[k]);S.unl=Math.max(S.unl,d.unl||0);S.miss=Math.max(S.miss||0,d.miss||0);S.mz=S.mz||{};for(const k in d.mz||{})S.mz[k]=Math.max(S.mz[k]||0,d.mz[k]);if(d.ch!=null){S.ch=d.ch;S.pos[d.ch]=Math.max(S.pos[d.ch]||0,d.li||0)}Object.assign(S.seen,{})}
+ if(sd.exists){const d=sd.data();for(const k in d.done||{})S.done[k]=Math.max(S.done[k]||0,d.done[k]);S.unl=Math.max(S.unl,d.unl||0);S.miss=Math.max(S.miss||0,d.miss||0);S.mz=S.mz||{};for(const k in d.mz||{})S.mz[k]=Math.max(S.mz[k]||0,d.mz[k]);S.bd=S.bd||{};(d.bd||[]).forEach(b=>S.bd[b]=S.bd[b]||1);if(d.ch!=null){S.ch=d.ch;S.pos[d.ch]=Math.max(S.pos[d.ch]||0,d.li||0)}Object.assign(S.seen,{})}
  S.unl=Math.max(S.unl,c.data().minCh||0);S.name=name;ls.set(SK,S);
  try{await syncNow()}catch(e){leaveClass();throw errTxt(e)}
  listen()}
 function listen(){unsubs.forEach(f=>f());unsubs=[];if(!CLS)return;const C=CLS;
  fb().then(({auth,db})=>{const cref=db.collection('classes').doc(C.code);
-  unsubs.push(cref.onSnapshot(d=>{if(!CLS)return;if(!d.exists){leaveClass('Sınıf eğitmen tarafından silindi. İlerlemen bu cihazda saklı kaldı.');return}const m=d.data().minCh||0;if(m>S.unl){S.unl=m;save();if(view==='menu')showMenu()}},()=>{}));
+  unsubs.push(cref.onSnapshot(d=>{if(!CLS)return;if(!d.exists){leaveClass('Sınıf eğitmen tarafından silindi. İlerlemen bu cihazda saklı kaldı.');return}const m=d.data().minCh||0;if(m>S.unl){S.unl=m;save();if(view==='menu')showMenu()}const r=d.data().race;if(r&&r.id){RACE_LVL[r.id]=r.lvl;raceInvite(r)}else if(RACE)raceExit('Eğitmen yarışmayı bitirdi.')},()=>{}));
   unsubs.push(cref.collection('students').doc(C.key).onSnapshot(d=>{if(!CLS||d.metadata.hasPendingWrites)return;
    if(!d.exists)leaveClass('Eğitmen seni bu sınıftan çıkardı.');else if(d.data().uid!==auth.currentUser?.uid)leaveClass('Eğitmen bu adı başka bir cihaza aktardı. Bu cihazda sınıftan çıkıldı.')},()=>{}))})}
 function leaveClass(msg){unsubs.forEach(f=>f());unsubs=[];clearTimeout(syncT);CLS=null;ls.set('kodizleyen2-cls',null);SK='kodizleyen2';loadS();showMenu();
@@ -778,6 +817,67 @@ function renderCls(prefill){const b=$('clsbox');
   er.textContent='Bağlanılıyor…';const g=f.querySelector('#cgo');g.disabled=true;
   joinClass(code,fi,ini).then(()=>{showMenu();modal(mhead(`Hoş geldin, ${esc(CLS.name)}!`,`Sınıf ${esc(CLS.code)}`)+`<div class="mb"><p>Artık ilerlemen eğitmenine gönderiliyor. Başka bir cihazdan aynı kod ve adla devam edebilirsin.</p><div class="mrow"><button class="btn pri" data-x>Başlayalım</button></div></div>`,m=>m.querySelector('[data-x]').onclick=closeModal)},
    err=>{g.disabled=false;er.textContent=errTxt(err)})}}
+
+/* ---------- rozetler ---------- */
+const nDone=s=>Object.keys(s.done||{}).length,n3=s=>Object.values(s.done||{}).filter(v=>v===3).length,nSt=s=>Object.values(s.done||{}).reduce((a,b)=>a+b,0);
+const finDone=(s,c)=>!!(s.done||{})[LEVELS[CL[c][CL[c].length-1]].n];
+const BADGES=[
+ {id:'ilk',n:'İlk adım',d:'İlk seviyeni bitirdin.',g:'1',col:'#4c97ff',f:s=>nDone(s)>=1},
+ {id:'h10',n:'Hatasız 10',d:'10 seviyeyi 3 yıldızla bitirdin.',g:'10',col:'#1fae6a',f:s=>n3(s)>=10},
+ {id:'h50',n:'Hatasız 50',d:'50 seviyeyi 3 yıldızla bitirdin.',g:'50',col:'#13804d',f:s=>n3(s)>=50},
+ {id:'seri',n:'Seri',d:'Arka arkaya 5 seviyeyi hatasız bitirdin.',g:'5',col:'#ff8c1a',f:s=>(s.best||0)>=5},
+ {id:'y100',n:'Yıldız avcısı',d:'100 yıldız topladın.',g:'★',col:'#e0a800',f:s=>nSt(s)>=100},
+ {id:'pes',n:'Pes etmeyen',d:'Yeni kod gelen bir seviyeyi bitirdin.',g:'↻',col:'#d6336c',f:s=>!!(s.ev||{}).pes},
+ {id:'mk',n:'Mükemmel bölüm',d:'Bir bölümün bütün seviyelerini 3 yıldızla bitirdin.',g:'✓',col:'#8f5cf7',f:s=>CL.some(ids=>ids.every(i=>(s.done||{})[LEVELS[i].n]===3))},
+ {id:'yar',n:'Yarışmacı',d:'Bir sınıf yarışmasını bitirdin.',g:'⚑',col:'#21c1b8',f:s=>!!s.rcDone},
+ {id:'c0',n:'Çırak',d:'Çırak finalini bitirdin.',g:'Ç',col:CH[0].band,f:s=>finDone(s,0)},
+ {id:'c1',n:'Kaşif',d:'Kaşif finalini bitirdin.',g:'K',col:CH[1].band,f:s=>finDone(s,1)},
+ {id:'c2',n:'Usta',d:'Usta finalini bitirdin.',g:'U',col:CH[2].band,f:s=>finDone(s,2)},
+ {id:'c3',n:'Efsane',d:'Efsane finalini bitirdin.',g:'E',col:CH[3].band,f:s=>finDone(s,3)},
+ {id:'c4',n:'Dallanan Yollar',d:'Bonus bölümün finalini bitirdin.',g:'D',col:CH[4].band,f:s=>finDone(s,4)},
+ {id:'efs',n:'İlk denemede Efsane',d:'Efsane finalini hiç hata yapmadan bitirdin.',g:'♛',col:'#b3123d',f:s=>(s.done||{})['Efsane final']===3}];
+const bIcon=(b,on,sz=40)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 35 10.5v19L20 38 5 29.5v-19z" fill="${on?b.col:'#c9ccd4'}" stroke="#fff" stroke-width="2"/><text x="20" y="${b.g.length>1?25:26}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="${b.g.length>1?13:17}" fill="#fff">${b.g}</text></svg>`;
+function checkBadges(quiet){S.bd=S.bd||{};const nw=BADGES.filter(b=>!S.bd[b.id]&&b.f(S));nw.forEach(b=>S.bd[b.id]=Date.now());if(nw.length&&!quiet)toast(nw);return nw.length}
+let toastT;function toast(list){const t=$('toast');const more=list.length-3;t.innerHTML=list.slice(0,3).map(b=>`<div class="tb">${bIcon(b,1,44)}<div><small>Yeni rozet!</small><b>${b.n}</b><span>${b.d}</span></div></div>`).join('')+(more>0?`<div class="tb tm3"><b>+${more} rozet daha</b><span>Menüde Rozetlerim bölümüne bak.</span></div>`:'');t.hidden=false;t.classList.remove('in');void t.offsetWidth;t.classList.add('in');clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4200)}
+function renderBadges(){const el=$('bdg');if(!el)return;const own=S.bd||{},n=BADGES.filter(b=>own[b.id]).length;
+ el.innerHTML=`<h3>Rozetlerim <span>${n} / ${BADGES.length}</span></h3><div class="bl">${BADGES.map(b=>`<div class="bi ${own[b.id]?'on':''}" title="${b.n}: ${b.d}">${bIcon(b,own[b.id])}<span>${b.n}</span></div>`).join('')}</div>`}
+
+/* ---------- yarışma (öğrenci) ---------- */
+let RACE=null,raceIv=null,raceAsked=null;const RACE_LVL={};
+const fmtMs=ms=>{const s=Math.max(0,ms)/1000;return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}.${Math.floor(s*10%10)}`};
+const lvPos=n=>{const i=LEVELS.findIndex(l=>l.n===n);if(i<0)return null;const c=LEVELS[i].c;return {c,k:CL[c].indexOf(i),i}};
+function raceInvite(r){if(teacher||!CLS||RACE||raceAsked===r.id||S.rcDone===r.id)return;const p=lvPos(r.lvl);if(!p)return;raceAsked=r.id;
+ closeModal();clearTimeout(timer);const t=$('trans'),k=CH[p.c];t.style.setProperty('--tb','#1d2333');t.style.setProperty('--ti','#fff');t.style.setProperty('--nb',k.band);
+ $('ttext').textContent='Yarışma başlıyor!';$('tsub').textContent=`${k.n} ${p.k+1} · herkes aynı anda başlıyor`;t.hidden=false;let n=3;
+ const step=()=>{if(n>0){$('ttext').textContent=String(n);n--;setTimeout(step,900)}else{t.hidden=true;startRace(r,p)}};setTimeout(step,1300)}
+function startRace(r,p){RACE={id:r.id,t0:Date.now(),prev:{ch:view==='game'?S.ch:null,li:S.pos[S.ch]||0}};view='game';document.body.classList.remove('inmenu','inteach');document.body.classList.add('inrace');
+ theme(p.c);$('menuBtn').hidden=true;$('hsub').hidden=true;$('hch').textContent='Yarışma';lv=LEVELS[p.i];paint(`Yarışma · ${CH[p.c].n} ${p.k+1}`);
+ $('msg').textContent='Hızlı ama dikkatli ol: her hata süreni uzatır!';const rt=$('rtime');rt.hidden=false;clearInterval(raceIv);raceIv=setInterval(()=>rt.textContent=fmtMs(Date.now()-RACE.t0),100)}
+function raceWin(){clearInterval(raceIv);const ms=Date.now()-RACE.t0;S.rc={id:RACE.id,ms,miss,lvl:lv.n};S.rcDone=RACE.id;checkBadges();save();syncNow().catch(()=>{});
+ modal(mhead('Bitirdin!',`Süren ${fmtMs(ms)} · ${miss} hata`)+`<div class="mb"><p>Sonucun eğitmenine gönderildi. Sıralamayı eğitmeninin ekranında görebilirsin.</p><div class="mrow"><button class="btn pri" data-x>Devam et</button></div></div>`,m=>m.querySelector('[data-x]').onclick=()=>{closeModal();raceExit()})}
+function raceExit(msg){clearInterval(raceIv);const p=RACE?.prev;RACE=null;$('rtime').hidden=true;document.body.classList.remove('inrace');
+ if(p&&p.ch!=null)openCh(p.ch,p.li);else showMenu();if(msg)modal(mhead('Yarışma bitti','')+`<div class="mb"><p>${msg}</p><div class="mrow"><button class="btn pri" data-x>Tamam</button></div></div>`,m=>m.querySelector('[data-x]').onclick=closeModal)}
+
+/* ---------- yarışma tablosu ve Excel (eğitmen) ---------- */
+let boardOpen=false;
+function raceBoard(C,ST,cd){const el=$('raceb');if(!boardOpen){el.hidden=true;return}el.hidden=false;const r=C.race;
+ if(!r){el.innerHTML=`<div class="rbw"><button class="btn rbx" id="rbx">Kapat</button><h2>Yarışma bitti</h2></div>`;el.querySelector('#rbx').onclick=()=>{boardOpen=false;el.hidden=true};return}
+ const p=lvPos(r.lvl),t0=r.at?.toMillis?.()||r.lt||Date.now();const fin=ST.filter(s=>s.rc&&s.rc.id===r.id).sort((a,b)=>a.rc.ms-b.rc.ms);
+ const playing=ST.filter(s=>!(s.rc&&s.rc.id===r.id)&&live(s.upd)).length;
+ el.innerHTML=`<div class="rbw"><button class="btn rbx" id="rbx">Kapat</button><div class="rbh"><div><small>Sınıf ${cd} · canlı yarışma</small><h2>${p?`${CH[p.c].n} ${p.k+1}: `:''}${esc(r.lvl)}</h2></div><b id="rbt">${fmtMs(Date.now()-t0)}</b></div>
+  <ol class="rbl">${fin.map((s,i)=>`<li class="${i<3?'m'+i:''}"><span class="rk">${i+1}</span><span class="nm">${esc(s.name)}</span><span class="tm2">${fmtMs(s.rc.ms)}</span><span class="hm">${s.rc.miss} hata</span></li>`).join('')||'<li class="wait">Henüz bitiren yok…</li>'}</ol>
+  <p class="rbf">${fin.length} öğrenci bitirdi · ${playing} öğrenci oynuyor</p></div>`;
+ el.querySelector('#rbx').onclick=()=>{boardOpen=false;el.hidden=true}}
+let xl=null;function loadXlsx(){if(window.XLSX)return Promise.resolve(window.XLSX);if(xl)return xl;xl=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>window.XLSX?ok(window.XLSX):no('Excel aracı yüklenemedi.');s.onerror=()=>{xl=null;no('Excel aracı yüklenemedi. İnternet bağlantını kontrol et.')};document.head.appendChild(s)});return xl}
+function exportXlsx(C,ST,cd){return loadXlsx().then(X=>{const when=t=>t?.toDate?t.toDate().toLocaleString('tr-TR'):'';
+ const head=['Öğrenci','Şu an','Biten seviye','Yıldız','Hata','Rozet','Son etkinlik',...CH.flatMap(k=>[`${k.n} biten`,`${k.n} yıldız`,`${k.n} hata`])];
+ const rows=[...ST].sort((a,b)=>a.name.localeCompare(b.name,'tr')).map(s=>{const d=s.done||{},mz=s.mz||{};return [s.name,CH[s.ch]?`${CH[s.ch].n} ${(s.li||0)+1}`:'',Object.keys(d).length,s.stars||0,s.miss||0,(s.bd||[]).length,when(s.upd),
+  ...CH.flatMap((k,c)=>{let n=0,st=0,mi=0;CL[c].forEach(i=>{const nm=LEVELS[i].n;if(d[nm]){n++;st+=d[nm]}mi+=mz[nm]||0});return [n,st,mi]})]});
+ const lvRows=[['Öğrenci','Bölüm','No','Seviye','Yıldız','Hata']];ST.forEach(s=>{const d=s.done||{},mz=s.mz||{};CH.forEach((k,c)=>CL[c].forEach((i,j)=>{const nm=LEVELS[i].n;if(d[nm]||mz[nm])lvRows.push([s.name,k.n,j+1,nm,d[nm]||0,mz[nm]||0])}))});
+ const wb=X.utils.book_new();const ws1=X.utils.aoa_to_sheet([head,...rows]);ws1['!cols']=head.map((h,i)=>({wch:i===0?16:i===6?18:12}));X.utils.book_append_sheet(wb,ws1,'Özet');
+ const ws2=X.utils.aoa_to_sheet(lvRows);ws2['!cols']=[{wch:16},{wch:14},{wch:5},{wch:22},{wch:7},{wch:6}];X.utils.book_append_sheet(wb,ws2,'Seviyeler');
+ const rr=ST.filter(s=>s.rc).sort((a,b)=>(a.rc.id===b.rc.id?a.rc.ms-b.rc.ms:0));if(rr.length){const ws3=X.utils.aoa_to_sheet([['Öğrenci','Süre (sn)','Hata','Yarışma'],...rr.map(s=>[s.name,Math.round(s.rc.ms/100)/10,s.rc.miss,s.rc.lvl||''])]);X.utils.book_append_sheet(wb,ws3,'Yarışma')}
+ const dt=new Date();X.writeFile(wb,`KodIzleyen-${cd}-${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}.xlsx`)})}
 
 /* ---------- teacher ---------- */
 function teacherUI(){$('tBtn').classList.toggle('on',teacher);$('tBtn').textContent=teacher?'Eğitmen ✓':'Eğitmen'}
@@ -815,14 +915,24 @@ function openTeachClass(cd){selCls=cd;cUnsubs.forEach(f=>f());cUnsubs=[];documen
  m.innerHTML=`<div class="thead"><div class="tcode"><span>Sınıf kodu</span><b>${cd}</b><small id="tcn"></small></div>
   <div class="tctl"><button class="btn" id="topen"></button>
    <label class="fld">Herkes en az şu bölümden başlasın<select id="tmin">${CH.map((k,c)=>`<option value="${c}">${k.n}</option>`).join('')}</select></label>
-   <button class="btn" id="tdel">Sınıfı sil</button></div></div>
+   <button class="btn" id="txl">Excel'e aktar</button><button class="btn" id="tdel">Sınıfı sil</button></div></div>
+  <div class="trace" id="trace"></div>
   <p class="tm">Katılım bağlantısı: <code>${esc(base)}#sinif-${cd}</code> <button class="btn sm" id="tcp">Kopyala</button></p>
-  <div class="tstat" id="tstat"></div><p class="tm">Bir öğrencinin bölüm ve seviye ayrıntısı için adına tıklayın.</p><div class="scroll"><table class="tt"><thead><tr><th>Öğrenci</th><th>Şu an</th><th class="n">Biten</th><th class="n">Yıldız</th><th class="n">Hata</th><th>Son etkinlik</th><th></th></tr></thead><tbody id="tbody"><tr><td colspan="7" class="tm">Yükleniyor…</td></tr></tbody></table></div><div id="thard" class="thard"></div>`;
+  <div class="tstat" id="tstat"></div><p class="tm">Bir öğrencinin bölüm ve seviye ayrıntısı için adına tıklayın.</p><div class="scroll"><table class="tt"><thead><tr><th>Öğrenci</th><th>Şu an</th><th class="n">Biten</th><th class="n">Yıldız</th><th class="n">Hata</th><th class="n">Rozet</th><th>Son etkinlik</th><th></th></tr></thead><tbody id="tbody"><tr><td colspan="8" class="tm">Yükleniyor…</td></tr></tbody></table></div><div id="thard" class="thard"></div>`;
  m.querySelector('#tcp').onclick=()=>navigator.clipboard?.writeText(`${base}#sinif-${cd}`).then(()=>m.querySelector('#tcp').textContent='Kopyalandı',()=>{});
  const draw=()=>{m.querySelector('#tcn').textContent=C.name||'';const tb=m.querySelector('#topen');tb.textContent=C.open?'Sınıfı kapat':'Sınıfı aç';tb.title=C.open?'Yeni öğrenci katılamaz':'Öğrenciler katılabilir';m.querySelector('#tmin').value=C.minCh||0;
   const on=ST.filter(s=>live(s.upd)).length;m.querySelector('#tstat').innerHTML=`<span><b>${ST.length}</b> öğrenci</span><span><b>${on}</b> şu an aktif</span><span>${C.open?'Katılıma açık':'Katılıma kapalı'}</span>`;
   const rows=[...ST].sort((a,b)=>(b.stars||0)-(a.stars||0)||a.name.localeCompare(b.name,'tr'));
-  m.querySelector('#tbody').innerHTML=rows.length?rows.map(s=>{const done=Object.keys(s.done||{}).length;return `<tr><td><span class="dot ${live(s.upd)?'on':''}"></span><button class="lnk" data-det="${esc(s.id)}" title="Seviye seviye ayrıntı">${esc(s.name)}</button></td><td>${CH[s.ch]?`<b>${CH[s.ch].n} ${(s.li||0)+1}</b> <small>${esc(s.lvl||'')}</small>`:'–'}</td><td class="n">${done}</td><td class="n">${s.stars||0}</td><td class="n">${s.miss||0}</td><td>${rel(s.upd)}</td><td class="ta"><button class="btn sm" data-rel="${esc(s.id)}" ${s.uid?'':'disabled'} title="Öğrenci başka bir cihazdan aynı adla devam edebilsin">${s.uid?'Cihaz değiştir':'Cihaz bekleniyor'}</button><button class="btn sm" data-del="${esc(s.id)}">Çıkar</button></td></tr>`}).join(''):`<tr><td colspan="7" class="tm">Henüz kimse katılmadı. Öğrenciler menüde “Sınıfa katıl”a <b>${cd}</b> kodunu yazsın.</td></tr>`;
+  m.querySelector('#tbody').innerHTML=rows.length?rows.map(s=>{const done=Object.keys(s.done||{}).length;return `<tr><td><span class="dot ${live(s.upd)?'on':''}"></span><button class="lnk" data-det="${esc(s.id)}" title="Seviye seviye ayrıntı">${esc(s.name)}</button></td><td>${CH[s.ch]?`<b>${CH[s.ch].n} ${(s.li||0)+1}</b> <small>${esc(s.lvl||'')}</small>`:'–'}</td><td class="n">${done}</td><td class="n">${s.stars||0}</td><td class="n">${s.miss||0}</td><td class="n">${(s.bd||[]).length}</td><td>${rel(s.upd)}</td><td class="ta"><button class="btn sm" data-rel="${esc(s.id)}" ${s.uid?'':'disabled'} title="Öğrenci başka bir cihazdan aynı adla devam edebilsin">${s.uid?'Cihaz değiştir':'Cihaz bekleniyor'}</button><button class="btn sm" data-del="${esc(s.id)}">Çıkar</button></td></tr>`}).join(''):`<tr><td colspan="8" class="tm">Henüz kimse katılmadı. Öğrenciler menüde “Sınıfa katıl”a <b>${cd}</b> kodunu yazsın.</td></tr>`;
+  const tr=m.querySelector('#trace'),r=C.race;
+  if(r&&r.id){const p=lvPos(r.lvl),fin=ST.filter(s=>s.rc&&s.rc.id===r.id).length;
+   tr.innerHTML=`<div class="rc on"><div><b>Yarışma sürüyor</b><span>${p?`${CH[p.c].n} ${p.k+1}: `:''}${esc(r.lvl)} · ${fin} / ${ST.length} öğrenci bitirdi</span></div><button class="btn pri" id="trb">Yarışma ekranı</button><button class="btn" id="tre">Yarışmayı bitir</button></div>`;
+   tr.querySelector('#trb').onclick=()=>{boardOpen=true;raceBoard(C,ST,cd)};tr.querySelector('#tre').onclick=()=>fb().then(({db})=>db.collection('classes').doc(cd).update({race:null}))}
+  else if(!tr.querySelector('#trs')){tr.innerHTML=`<div class="rc"><div><b>Canlı yarışma</b><span>Bir seviye seç; sınıftaki herkes aynı anda başlar, bitiren sırası akıllı tahtada görünür.</span></div>
+   <label class="fld">Yarışma seviyesi<select id="trs">${CH.map((k,c)=>`<optgroup label="${k.n}">${CL[c].map((i,j)=>`<option value="${esc(LEVELS[i].n)}">${k.n} ${j+1}: ${esc(LEVELS[i].n)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+   <button class="btn pri" id="trg">Yarışmayı başlat</button></div>`;
+   tr.querySelector('#trg').onclick=()=>{const lvl=tr.querySelector('#trs').value,id=Math.random().toString(36).slice(2,10);fb().then(({db,ts})=>db.collection('classes').doc(cd).update({race:{id,lvl,at:ts(),lt:Date.now()}})).then(()=>{boardOpen=true})}}
+  raceBoard(C,ST,cd);
   m.querySelectorAll('[data-det]').forEach(b=>b.onclick=()=>studentDetail(ST.find(x=>x.id===b.dataset.det)));
   const agg={};ST.forEach(s=>{for(const k in s.mz||{}){const a=agg[k]||(agg[k]={m:0,n:0});a.m+=s.mz[k];a.n++}});
   const hard=Object.entries(agg).sort((a,b)=>b[1].m-a[1].m).slice(0,8);const pos=n=>{const i=LEVELS.findIndex(l=>l.n===n);if(i<0)return '';const c=LEVELS[i].c;return `${CH[c].n} ${CL[c].indexOf(i)+1}`};
@@ -835,7 +945,9 @@ function openTeachClass(cd){selCls=cd;cUnsubs.forEach(f=>f());cUnsubs=[];documen
  fb().then(({db})=>{const r=db.collection('classes').doc(cd);
   cUnsubs.push(r.onSnapshot(d=>{if(!d.exists)return;C=d.data();draw()}));
   cUnsubs.push(r.collection('students').onSnapshot(q=>{ST=q.docs.map(d=>({id:d.id,...d.data()}));draw()}));
-  const iv=setInterval(()=>{if(selCls===cd)draw()},30000);cUnsubs.push(()=>clearInterval(iv))})}
+  const iv=setInterval(()=>{if(selCls===cd)draw()},30000);cUnsubs.push(()=>clearInterval(iv));
+  const iv2=setInterval(()=>{const b=$('rbt');if(b&&boardOpen&&C.race){const t0=C.race.at?.toMillis?.()||C.race.lt;b.textContent=fmtMs(Date.now()-t0)}},200);cUnsubs.push(()=>clearInterval(iv2))});
+ m.querySelector('#txl').onclick=e=>{const b=e.target;b.textContent='Hazırlanıyor…';exportXlsx(C,ST,cd).then(()=>b.textContent="Excel'e aktar",err=>{b.textContent="Excel'e aktar";modal(mhead('Aktarılamadı','')+`<div class="mb"><p>${esc(errTxt(err))}</p><div class="mrow"><button class="btn pri" data-x>Tamam</button></div></div>`,mm=>mm.querySelector('[data-x]').onclick=closeModal)})}}
 function studentDetail(s){if(!s)return;const done=s.done||{},mz=s.mz||{};
  const sum=CH.map((k,c)=>{const ids=CL[c];let d=0,st=0,mi=0;ids.forEach(i=>{const n=LEVELS[i].n;if(done[n]){d++;st+=done[n]}mi+=mz[n]||0});return {k,c,ids,d,st,mi}});
  const old=(s.miss||0)-Object.values(mz).reduce((a,b)=>a+b,0);
@@ -843,6 +955,8 @@ function studentDetail(s){if(!s)return;const done=s.done||{},mz=s.mz||{};
   <div class="scroll"><table class="tt"><thead><tr><th>Bölüm</th><th class="n">Biten</th><th class="n">Yıldız</th><th class="n">Hata</th></tr></thead><tbody>${sum.map(x=>`<tr><td><b>${x.k.n}</b></td><td class="n">${x.d} / ${x.ids.length}</td><td class="n">${x.st} / ${x.ids.length*3}</td><td class="n">${x.mi}</td></tr>`).join('')}</tbody></table></div>
   ${sum.filter(x=>x.d||x.mi).map(x=>`<details class="tdet"${x.c===s.ch?' open':''}><summary>${x.k.n}: seviye seviye</summary><div class="scroll"><table class="tt"><thead><tr><th class="n">#</th><th>Seviye</th><th class="n">Yıldız</th><th class="n">Hata</th></tr></thead><tbody>${x.ids.map((i,k)=>{const n=LEVELS[i].n,st=done[n]||0,mi=mz[n]||0;if(!st&&!mi)return '';return `<tr class="${mi>=3?'hot':''}"><td class="n">${k+1}</td><td>${esc(n)}${st?'':' <small>(bitmedi)</small>'}</td><td class="n">${st?'★'.repeat(st):'–'}</td><td class="n">${mi}</td></tr>`}).join('')}</tbody></table></div></details>`).join('')||'<p class="tm">Henüz seviye bitirmedi.</p>'}
   ${old>0?`<p class="tm">${old} hata, seviye seviye kayıt eklenmeden önce yapıldığı için yalnızca toplamda görünüyor.</p>`:''}
+  <div><b>Rozetler (${(s.bd||[]).length} / ${BADGES.length})</b><div class="bl sm">${BADGES.filter(b=>(s.bd||[]).includes(b.id)).map(b=>`<div class="bi on" title="${b.d}">${bIcon(b,1,32)}<span>${b.n}</span></div>`).join('')||'<span class="tm">Henüz rozet yok.</span>'}</div></div>
+  ${s.rc?`<p class="tm">Son yarışma: ${esc(s.rc.lvl||'')} · ${fmtMs(s.rc.ms)} · ${s.rc.miss} hata</p>`:''}
   <p class="tm">3 ve üzeri hata yapılan seviyeler renkli gösterilir.</p>
   <div class="mrow"><button class="btn pri" data-x>Kapat</button></div></div>`,mm=>mm.querySelector('[data-x]').onclick=closeModal)}
 function refresh(){if(view==='menu')showMenu();else if(view==='game'){$('watch').hidden=!teacher}}
