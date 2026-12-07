@@ -8,10 +8,11 @@ service cloud.firestore {
     // Öğrenci kaydı yalnızca bu alanları içerebilir; ad en fazla 24 karakter (ad + soyadın baş harfi).
     function okStudent() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['uid', 'name', 'ch', 'li', 'lvl', 'done', 'unl', 'stars', 'miss', 'upd'])
+      return d.keys().hasOnly(['uid', 'name', 'ch', 'li', 'lvl', 'done', 'unl', 'stars', 'miss', 'mz', 'upd'])
         && d.uid == request.auth.uid
         && d.name is string && d.name.size() <= 24
         && d.done is map && d.done.size() <= 200
+        && (!('mz' in d) || (d.mz is map && d.mz.size() <= 200))
         && d.ch is int && d.unl is int && d.stars is int && d.miss is int;
     }
 

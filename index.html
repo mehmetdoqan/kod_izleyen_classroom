@@ -148,6 +148,11 @@ body:not(.inteach) #teach{display:none}
 .tt .n{text-align:right;font-variant-numeric:tabular-nums}
 .tt small{color:var(--soft)}
 .tt .ta{white-space:nowrap;text-align:right}.tt .ta .btn{margin-left:4px}
+.lnk{background:none;border:0;padding:4px 0;font:inherit;font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer;min-height:32px}
+.lnk:hover{text-decoration-color:currentColor}
+.thard h3{margin:10px 0 6px;font-size:18px;font-weight:900}
+.tt tr.hot td{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.mcard .tt{font-size:14px}.mcard .tdet{border-top:1px solid var(--line);padding-top:6px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-right:8px}
 .dot.on{background:#1fae6a;box-shadow:0 0 0 3px #1fae6a33}
 @media(max-width:820px){body.inteach{display:block;height:auto;overflow:auto}.tw{grid-template-columns:minmax(0,1fr)}}
@@ -547,7 +552,7 @@ function sha256(str){const H=[],K=[];let p=2,n=0;const fr=x=>(x-Math.floor(x))*4
  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
 const code=c=>sha256('kodizleyen-basla-'+c).slice(0,8);
 
-const blank=()=>({v:2,ch:0,pos:[0,0,0,0,0],done:{},unl:0,name:'',seen:{},miss:0});
+const blank=()=>({v:2,ch:0,pos:[0,0,0,0,0],done:{},unl:0,name:'',seen:{},miss:0,mz:{}});
 const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let S=blank(),SK='kodizleyen2',CLS=ls.get('kodizleyen2-cls'),teacher=false,view='menu';
 function loadS(){S=blank();const s=ls.get(SK);if(s&&s.v===2)S={...S,...s}}
@@ -580,7 +585,7 @@ $('cards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 function setHash(h){try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}
 
 /* ---------- modal ---------- */
-function modal(html,onOpen){$('mcard').innerHTML=html;$('modal').hidden=false;onOpen&&onOpen($('mcard'));$('mcard').querySelector('[autofocus],input,button')?.focus()}
+function modal(html,onOpen){$('mcard').innerHTML=html;$('modal').hidden=false;onOpen&&onOpen($('mcard'));$('mcard').querySelector('[autofocus],input,button')?.focus({preventScroll:true});$('mcard').scrollTop=0}
 function closeModal(){$('modal').hidden=true;$('mcard').innerHTML=''}
 $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeModal()});
@@ -623,7 +628,7 @@ function go(e){const b0=$('bot');if(e.w){b0.style.transition='none';requestAnima
 
 function press(d){if(view!=='game'||!$('modal').hidden||watching||busy||!lv)return;if(step>=exp.length)return;const e=exp[step];
  if(d===e.d){go(e);$('msg').textContent='';if(step===exp.length)win();return}
- miss++;S.miss=(S.miss||0)+1;busy=true;$('err').textContent=`Hata: ${miss}`;
+ miss++;S.miss=(S.miss||0)+1;S.mz=S.mz||{};S.mz[lv.n]=(S.mz[lv.n]||0)+1;busy=true;$('err').textContent=`Hata: ${miss}`;
  const [dx,dy]={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]}[d];const c=document.querySelector(`[data-c="${(pos.x+dx+lv.cols)%lv.cols},${(pos.y+dy+lv.rows)%lv.rows}"]`);
  if(c){c.classList.remove('x');void c.offsetWidth;c.classList.add('x')}
  const b=$('bot');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
@@ -705,7 +710,8 @@ const cleanCode=v=>v.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/O/g,'0').sp
 function syncSoon(){clearTimeout(syncT);setNet('wait');syncT=setTimeout(syncNow,700)}
 function syncNow(){clearTimeout(syncT);if(!CLS)return Promise.resolve();const C=CLS;
  return fb().then(({auth,db,ts})=>{const u=auth.currentUser;if(!u||u.uid===TUID)return;const l=LEVELS[CL[S.ch]?.[S.pos[S.ch]||0]];
-  return db.collection('classes').doc(C.code).collection('students').doc(C.key).set({uid:u.uid,name:C.name,ch:S.ch,li:S.pos[S.ch]||0,lvl:l?l.n:'',done:S.done,unl:S.unl,stars:Object.values(S.done).reduce((a,b)=>a+b,0),miss:S.miss||0,upd:ts()},{merge:true})})
+  const ref=db.collection('classes').doc(C.code).collection('students').doc(C.key),base={uid:u.uid,name:C.name,ch:S.ch,li:S.pos[S.ch]||0,lvl:l?l.n:'',done:S.done,unl:S.unl,stars:Object.values(S.done).reduce((a,b)=>a+b,0),miss:S.miss||0,upd:ts()};
+  return ref.set({...base,mz:S.mz||{}},{merge:true}).catch(e=>{if(e?.code==='permission-denied')return ref.set(base,{merge:true});throw e})})
   .then(()=>setNet('ok'),e=>{setNet('err',errTxt(e));throw e})}
 function setNet(s,t){const el=$('clsnet');if(!el)return;el.textContent=s==='ok'?'İlerlemen kaydedildi':s==='err'?'Kaydedilemedi: '+t:'Kaydediliyor…';el.dataset.s=s}
 async function joinClass(code,first,ini){const {auth,db}=await fb();
@@ -717,7 +723,7 @@ async function joinClass(code,first,ini){const {auth,db}=await fb();
  const key=nameKey(first,ini),name=fmtName(first,ini);let sd;
  try{sd=await cref.collection('students').doc(key).get()}catch(e){if(e.code==='permission-denied')throw `“${name}” adı bu sınıfta başka bir cihazda kullanılıyor. Sen isen eğitmeninden “cihaz değiştir” iznini iste; değilsen adının yanına ikinci bir harf ekle.`;throw errTxt(e)}
  CLS={code,key,name};ls.set('kodizleyen2-cls',CLS);SK=`kodizleyen2:${code}:${key}`;loadS();
- if(sd.exists){const d=sd.data();for(const k in d.done||{})S.done[k]=Math.max(S.done[k]||0,d.done[k]);S.unl=Math.max(S.unl,d.unl||0);S.miss=Math.max(S.miss||0,d.miss||0);if(d.ch!=null){S.ch=d.ch;S.pos[d.ch]=Math.max(S.pos[d.ch]||0,d.li||0)}Object.assign(S.seen,{})}
+ if(sd.exists){const d=sd.data();for(const k in d.done||{})S.done[k]=Math.max(S.done[k]||0,d.done[k]);S.unl=Math.max(S.unl,d.unl||0);S.miss=Math.max(S.miss||0,d.miss||0);S.mz=S.mz||{};for(const k in d.mz||{})S.mz[k]=Math.max(S.mz[k]||0,d.mz[k]);if(d.ch!=null){S.ch=d.ch;S.pos[d.ch]=Math.max(S.pos[d.ch]||0,d.li||0)}Object.assign(S.seen,{})}
  S.unl=Math.max(S.unl,c.data().minCh||0);S.name=name;ls.set(SK,S);
  try{await syncNow()}catch(e){leaveClass();throw errTxt(e)}
  listen()}
@@ -784,12 +790,16 @@ function openTeachClass(cd){selCls=cd;cUnsubs.forEach(f=>f());cUnsubs=[];documen
    <label class="fld">Herkes en az şu bölümden başlasın<select id="tmin">${CH.map((k,c)=>`<option value="${c}">${k.n}</option>`).join('')}</select></label>
    <button class="btn" id="tdel">Sınıfı sil</button></div></div>
   <p class="tm">Katılım bağlantısı: <code>${esc(base)}#sinif-${cd}</code> <button class="btn sm" id="tcp">Kopyala</button></p>
-  <div class="tstat" id="tstat"></div><div class="scroll"><table class="tt"><thead><tr><th>Öğrenci</th><th>Şu an</th><th class="n">Biten</th><th class="n">Yıldız</th><th class="n">Hata</th><th>Son etkinlik</th><th></th></tr></thead><tbody id="tbody"><tr><td colspan="7" class="tm">Yükleniyor…</td></tr></tbody></table></div>`;
+  <div class="tstat" id="tstat"></div><p class="tm">Bir öğrencinin bölüm ve seviye ayrıntısı için adına tıklayın.</p><div class="scroll"><table class="tt"><thead><tr><th>Öğrenci</th><th>Şu an</th><th class="n">Biten</th><th class="n">Yıldız</th><th class="n">Hata</th><th>Son etkinlik</th><th></th></tr></thead><tbody id="tbody"><tr><td colspan="7" class="tm">Yükleniyor…</td></tr></tbody></table></div><div id="thard" class="thard"></div>`;
  m.querySelector('#tcp').onclick=()=>navigator.clipboard?.writeText(`${base}#sinif-${cd}`).then(()=>m.querySelector('#tcp').textContent='Kopyalandı',()=>{});
  const draw=()=>{m.querySelector('#tcn').textContent=C.name||'';const tb=m.querySelector('#topen');tb.textContent=C.open?'Sınıfı kapat':'Sınıfı aç';tb.title=C.open?'Yeni öğrenci katılamaz':'Öğrenciler katılabilir';m.querySelector('#tmin').value=C.minCh||0;
   const on=ST.filter(s=>live(s.upd)).length;m.querySelector('#tstat').innerHTML=`<span><b>${ST.length}</b> öğrenci</span><span><b>${on}</b> şu an aktif</span><span>${C.open?'Katılıma açık':'Katılıma kapalı'}</span>`;
   const rows=[...ST].sort((a,b)=>(b.stars||0)-(a.stars||0)||a.name.localeCompare(b.name,'tr'));
-  m.querySelector('#tbody').innerHTML=rows.length?rows.map(s=>{const done=Object.keys(s.done||{}).length;return `<tr><td><span class="dot ${live(s.upd)?'on':''}"></span>${esc(s.name)}</td><td>${CH[s.ch]?`<b>${CH[s.ch].n} ${(s.li||0)+1}</b> <small>${esc(s.lvl||'')}</small>`:'–'}</td><td class="n">${done}</td><td class="n">${s.stars||0}</td><td class="n">${s.miss||0}</td><td>${rel(s.upd)}</td><td class="ta"><button class="btn sm" data-rel="${esc(s.id)}" ${s.uid?'':'disabled'} title="Öğrenci başka bir cihazdan aynı adla devam edebilsin">${s.uid?'Cihaz değiştir':'Cihaz bekleniyor'}</button><button class="btn sm" data-del="${esc(s.id)}">Çıkar</button></td></tr>`}).join(''):`<tr><td colspan="7" class="tm">Henüz kimse katılmadı. Öğrenciler menüde “Sınıfa katıl”a <b>${cd}</b> kodunu yazsın.</td></tr>`;
+  m.querySelector('#tbody').innerHTML=rows.length?rows.map(s=>{const done=Object.keys(s.done||{}).length;return `<tr><td><span class="dot ${live(s.upd)?'on':''}"></span><button class="lnk" data-det="${esc(s.id)}" title="Seviye seviye ayrıntı">${esc(s.name)}</button></td><td>${CH[s.ch]?`<b>${CH[s.ch].n} ${(s.li||0)+1}</b> <small>${esc(s.lvl||'')}</small>`:'–'}</td><td class="n">${done}</td><td class="n">${s.stars||0}</td><td class="n">${s.miss||0}</td><td>${rel(s.upd)}</td><td class="ta"><button class="btn sm" data-rel="${esc(s.id)}" ${s.uid?'':'disabled'} title="Öğrenci başka bir cihazdan aynı adla devam edebilsin">${s.uid?'Cihaz değiştir':'Cihaz bekleniyor'}</button><button class="btn sm" data-del="${esc(s.id)}">Çıkar</button></td></tr>`}).join(''):`<tr><td colspan="7" class="tm">Henüz kimse katılmadı. Öğrenciler menüde “Sınıfa katıl”a <b>${cd}</b> kodunu yazsın.</td></tr>`;
+  m.querySelectorAll('[data-det]').forEach(b=>b.onclick=()=>studentDetail(ST.find(x=>x.id===b.dataset.det)));
+  const agg={};ST.forEach(s=>{for(const k in s.mz||{}){const a=agg[k]||(agg[k]={m:0,n:0});a.m+=s.mz[k];a.n++}});
+  const hard=Object.entries(agg).sort((a,b)=>b[1].m-a[1].m).slice(0,8);const pos=n=>{const i=LEVELS.findIndex(l=>l.n===n);if(i<0)return '';const c=LEVELS[i].c;return `${CH[c].n} ${CL[c].indexOf(i)+1}`};
+  m.querySelector('#thard').innerHTML=hard.length?`<h3>Sınıfın en çok zorlandığı seviyeler</h3><div class="scroll"><table class="tt"><thead><tr><th>Seviye</th><th>Bölüm</th><th class="n">Toplam hata</th><th class="n">Hata yapan öğrenci</th></tr></thead><tbody>${hard.map(([k,a])=>`<tr><td>${esc(k)}</td><td>${pos(k)}</td><td class="n">${a.m}</td><td class="n">${a.n}</td></tr>`).join('')}</tbody></table></div>`:'';
   m.querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>fb().then(({db})=>db.collection('classes').doc(cd).collection('students').doc(b.dataset.rel).update({uid:null})));
   m.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const s=ST.find(x=>x.id===b.dataset.del);modal(mhead(`${esc(s.name)} sınıftan çıkarılsın mı?`,'')+`<div class="mb"><p>Öğrencinin bu sınıftaki kaydı silinir. Öğrencinin kendi cihazındaki ilerleme kalır.</p><div class="mrow"><button class="btn" data-x>Vazgeç</button><button class="btn pri" data-ok>Çıkar</button></div></div>`,mm=>{mm.querySelector('[data-x]').onclick=closeModal;mm.querySelector('[data-ok]').onclick=()=>{closeModal();fb().then(({db})=>db.collection('classes').doc(cd).collection('students').doc(s.id).delete())}})})};
  m.querySelector('#topen').onclick=()=>fb().then(({db})=>db.collection('classes').doc(cd).update({open:!C.open}));
@@ -799,6 +809,15 @@ function openTeachClass(cd){selCls=cd;cUnsubs.forEach(f=>f());cUnsubs=[];documen
   cUnsubs.push(r.onSnapshot(d=>{if(!d.exists)return;C=d.data();draw()}));
   cUnsubs.push(r.collection('students').onSnapshot(q=>{ST=q.docs.map(d=>({id:d.id,...d.data()}));draw()}));
   const iv=setInterval(()=>{if(selCls===cd)draw()},30000);cUnsubs.push(()=>clearInterval(iv))})}
+function studentDetail(s){if(!s)return;const done=s.done||{},mz=s.mz||{};
+ const sum=CH.map((k,c)=>{const ids=CL[c];let d=0,st=0,mi=0;ids.forEach(i=>{const n=LEVELS[i].n;if(done[n]){d++;st+=done[n]}mi+=mz[n]||0});return {k,c,ids,d,st,mi}});
+ const old=(s.miss||0)-Object.values(mz).reduce((a,b)=>a+b,0);
+ modal(mhead(esc(s.name),`${CH[s.ch]?`Şu an ${CH[s.ch].n} ${(s.li||0)+1}`:''} · ${Object.keys(done).length} seviye · ${s.stars||0} yıldız · ${s.miss||0} hata`)+`<div class="mb">
+  <div class="scroll"><table class="tt"><thead><tr><th>Bölüm</th><th class="n">Biten</th><th class="n">Yıldız</th><th class="n">Hata</th></tr></thead><tbody>${sum.map(x=>`<tr><td><b>${x.k.n}</b></td><td class="n">${x.d} / ${x.ids.length}</td><td class="n">${x.st} / ${x.ids.length*3}</td><td class="n">${x.mi}</td></tr>`).join('')}</tbody></table></div>
+  ${sum.filter(x=>x.d||x.mi).map(x=>`<details class="tdet"${x.c===s.ch?' open':''}><summary>${x.k.n}: seviye seviye</summary><div class="scroll"><table class="tt"><thead><tr><th class="n">#</th><th>Seviye</th><th class="n">Yıldız</th><th class="n">Hata</th></tr></thead><tbody>${x.ids.map((i,k)=>{const n=LEVELS[i].n,st=done[n]||0,mi=mz[n]||0;if(!st&&!mi)return '';return `<tr class="${mi>=3?'hot':''}"><td class="n">${k+1}</td><td>${esc(n)}${st?'':' <small>(bitmedi)</small>'}</td><td class="n">${st?'★'.repeat(st):'–'}</td><td class="n">${mi}</td></tr>`}).join('')}</tbody></table></div></details>`).join('')||'<p class="tm">Henüz seviye bitirmedi.</p>'}
+  ${old>0?`<p class="tm">${old} hata, seviye seviye kayıt eklenmeden önce yapıldığı için yalnızca toplamda görünüyor.</p>`:''}
+  <p class="tm">3 ve üzeri hata yapılan seviyeler renkli gösterilir.</p>
+  <div class="mrow"><button class="btn pri" data-x>Kapat</button></div></div>`,mm=>mm.querySelector('[data-x]').onclick=closeModal)}
 function refresh(){if(view==='menu')showMenu();else if(view==='game'){$('watch').hidden=!teacher}}
 
 /* ---------- events ---------- */
