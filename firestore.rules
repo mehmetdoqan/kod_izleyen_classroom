@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isTeacher() { return signedIn() && request.auth.uid == 'Km3PhSqZIkSB27WHq6qVgVQJisH3'; }
+
+    // Öğrenci kaydı yalnızca bu alanları içerebilir; ad en fazla 24 karakter (ad + soyadın baş harfi).
+    function okStudent() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['uid', 'name', 'ch', 'li', 'lvl', 'done', 'unl', 'stars', 'miss', 'upd'])
+        && d.uid == request.auth.uid
+        && d.name is string && d.name.size() <= 24
+        && d.done is map && d.done.size() <= 200
+        && d.ch is int && d.unl is int && d.stars is int && d.miss is int;
+    }
+
+    match /classes/{code} {
+      // Öğrenci sınıfın var olup olmadığını ve açık olup olmadığını okuyabilir.
+      allow get: if signedIn();
+      // Sınıf oluşturma, değiştirme, listeleme ve silme yalnızca eğitmende.
+      allow list, create, update, delete: if isTeacher();
+
+      match /students/{sid} {
+        // Öğrenci yalnızca kendi kaydını (veya boşta bekleyen kaydı) görebilir; eğitmen hepsini.
+        allow get: if isTeacher()
+          || (signedIn() && (resource == null || resource.data.uid == request.auth.uid || resource.data.uid == null));
+        allow list, delete: if isTeacher();
+        // Yeni öğrenci yalnızca açık sınıfa katılabilir.
+        allow create: if signedIn() && okStudent()
+          && get(/databases/$(database)/documents/classes/$(code)).data.open == true;
+        // Öğrenci yalnızca kendi kaydını günceller; eğitmen "cihaz değiştir" için uid'yi boşaltabilir.
+        allow update: if isTeacher()
+          || (signedIn() && okStudent() && (resource.data.uid == request.auth.uid || resource.data.uid == null));
+      }
+    }
+  }
+}
